@@ -1,0 +1,18 @@
+{
+  "name": "shoply-ops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shoply internal ops API for notifications, webhooks, media, and wallet checkout.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "better-sqlite3": "^11.3.0",
+
+    "node-serialize": "0.0.4",
+    "minimist": "1.2.0"
+  }
+}
