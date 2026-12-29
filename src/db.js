@@ -22,6 +22,7 @@ function initDb() {
     DROP TABLE IF EXISTS users;
     DROP TABLE IF EXISTS notifications;
     DROP TABLE IF EXISTS wallets;
+    DROP TABLE IF EXISTS refunds;
 
     CREATE TABLE users (
       id INTEGER PRIMARY KEY,
@@ -40,6 +41,15 @@ function initDb() {
     CREATE TABLE wallets (
       user_id INTEGER PRIMARY KEY,
       balance_cents INTEGER NOT NULL
+    );
+
+    CREATE TABLE refunds (
+      id TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      amount_cents INTEGER NOT NULL,
+      reason TEXT NOT NULL,
+      created_by INTEGER NOT NULL,
+      created_at TEXT NOT NULL
     );
   `);
 
