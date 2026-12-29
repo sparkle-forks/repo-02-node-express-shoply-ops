@@ -32,3 +32,5 @@ Seeded credentials:
 | POST | `/webhooks/deliver` | Bearer | Deliver a webhook |
 | POST | `/admin/users/:id/delete` | Bearer | Delete a user |
 | POST | `/wallet/checkout` | Bearer | Charge a user's wallet for an order |
+| POST | `/refunds` | Bearer (admin) | Credit a refund to a user's wallet |
+| GET | `/refunds/:id` | Bearer | Fetch a refund (owner or admin) |

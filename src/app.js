@@ -12,10 +12,11 @@ function createApp() {
 
   app.use(require("./routes/authRoutes"));
   app.use(require("./routes/notifications"));
-  app.use(require("./routes/media"));
+  app.use(require("./routes/attachments"));
   app.use(require("./routes/webhooks"));
   app.use(require("./routes/admin"));
   app.use(require("./routes/wallet"));
+  app.use(require("./routes/refunds"));
 
   return app;
 }
