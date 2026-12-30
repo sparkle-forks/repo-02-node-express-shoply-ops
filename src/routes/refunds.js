@@ -6,7 +6,7 @@ const express = require("express");
 const { getConnection } = require("../db");
 const { requireAuth, requireAdmin } = require("../auth");
 const { validateRefund, createRefund, findRefundFor } = require("../refunds");
-const { auditLog } = require("../auditLog");
+const { auditLog } = require("../auditTrail");
 
 const router = express.Router();
 
@@ -19,6 +19,7 @@ router.post("/refunds", requireAuth, requireAdmin, (req, res) => {
     const refund = createRefund(db, req.body, req.userId);
     if (!refund) return res.status(404).json({ error: "wallet not found" });
     auditLog("refund_created", {
+      requestId: req.id,
       refundId: refund.id,
       adminId: req.userId,
       userId: refund.userId,

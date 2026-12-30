@@ -14,7 +14,8 @@ function computeOrderTotal(unitPriceCents, quantity) {
 
 function applyDiscounts(totalCents, codes) {
   let remaining = totalCents;
-  for (const code of codes) {
+  // Each code counts once, however often the client sends it.
+  for (const code of new Set(codes)) {
     const pct = DISCOUNT_CODES[code];
     if (pct === undefined) continue;
     remaining = remaining - Math.floor((remaining * pct) / 100);

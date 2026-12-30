@@ -1,10 +1,12 @@
 const express = require("express");
 const { initDb } = require("./db");
+const { requestId } = require("./requestId");
 
 function createApp() {
   initDb();
 
   const app = express();
+  app.use(requestId);
   app.use(express.json());
   // Also accept raw text bodies for endpoints that take a raw payload
   // (e.g. the webhook session-restore endpoint).
