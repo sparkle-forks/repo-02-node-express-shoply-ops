@@ -12,6 +12,7 @@ function createApp() {
   // (e.g. the webhook session-restore endpoint).
   app.use(express.text({ type: "text/plain" }));
 
+  app.use(require("./routes/health"));
   app.use(require("./routes/authRoutes"));
   app.use(require("./routes/notifications"));
   app.use(require("./routes/attachments"));
