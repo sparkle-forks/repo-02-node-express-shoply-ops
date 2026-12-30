@@ -11,9 +11,11 @@ const router = express.Router();
 // Registered before "/notifications/:id" so Express does not treat
 // the literal path segment "search" as an :id parameter.
 router.get("/notifications/search", (req, res) => {
-  const term = req.query.q || "";
-  res.set("Content-Type", "text/html");
-  res.send(`<h1>Results for: ${term}</h1>`);
+  const term = req.query.q ?? "";
+  if (typeof term !== "string" || term.length > 200) {
+    return res.status(400).json({ error: "q must be text of at most 200 characters" });
+  }
+  return res.json({ term, results: [] });
 });
 
 router.get("/notifications/:id", requireAuth, (req, res) => {
