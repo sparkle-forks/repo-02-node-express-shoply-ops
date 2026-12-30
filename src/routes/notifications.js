@@ -17,9 +17,13 @@ router.get("/notifications/search", (req, res) => {
 });
 
 router.get("/notifications/:id", requireAuth, (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "id must be a positive integer" });
+  }
+
   const db = getConnection();
-  const query = `SELECT * FROM notifications WHERE id = ${req.params.id}`;
-  const row = db.prepare(query).get();
+  const row = db.prepare("SELECT * FROM notifications WHERE id = ?").get(id);
   db.close();
   if (!row) return res.status(404).json({ error: "not found" });
 
