@@ -31,3 +31,9 @@ test("rejects unknown fields and bodies that are not objects", () => {
     assert.deepEqual(validateRefund(body), ["body must be a JSON object"]);
   }
 });
+
+test("rejects a user id that is not a positive integer", () => {
+  for (const userId of [0, -3, 2.5, "1", undefined]) {
+    assert.deepEqual(validateRefund({ ...valid, userId }), ["userId must be a positive integer"]);
+  }
+});
