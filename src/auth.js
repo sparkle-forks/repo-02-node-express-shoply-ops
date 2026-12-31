@@ -21,6 +21,7 @@ function login(username, password) {
 function issueToken(userId, isAdmin) {
   return jwt.sign({ userId, isAdmin }, config.JWT_SIGNING_SECRET, {
     algorithm: "HS256",
+    expiresIn: "1h",
   });
 }
 
@@ -30,7 +31,9 @@ function requireAuth(req, res, next) {
     return res.status(401).json({ error: "missing token" });
   }
   try {
-    const claims = jwt.verify(header.slice(7), config.JWT_SIGNING_SECRET);
+    const claims = jwt.verify(header.slice(7), config.JWT_SIGNING_SECRET, {
+      algorithms: ["HS256"],
+    });
     req.userId = claims.userId;
     req.isAdmin = !!claims.isAdmin;
     next();
