@@ -5,12 +5,12 @@
 const express = require("express");
 const { execSync } = require("child_process");
 const { getConnection } = require("../db");
-const { requireAuth } = require("../auth");
+const { requireAuth, requireAdmin } = require("../auth");
 const config = require("../config");
 
 const router = express.Router();
 
-router.post("/admin/users/:id/delete", requireAuth, (req, res) => {
+router.post("/admin/users/:id/delete", requireAuth, requireAdmin, (req, res) => {
   const db = getConnection();
   db.prepare("DELETE FROM users WHERE id = ?").run(req.params.id);
   db.close();
