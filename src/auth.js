@@ -2,6 +2,7 @@
  * Auth helpers for Shoply Ops.
  */
 
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const config = require("./config");
 const { getConnection, weakHashPassword } = require("./db");
@@ -44,7 +45,7 @@ function requireAdmin(req, res, next) {
 }
 
 function generatePasswordResetToken() {
-  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  return crypto.randomBytes(32).toString("hex");
 }
 
 module.exports = {
