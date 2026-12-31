@@ -24,20 +24,13 @@ function applyDiscounts(totalCents, codes) {
 }
 
 async function checkout(db, userId, totalCents) {
-  const row = db
-    .prepare("SELECT balance_cents FROM wallets WHERE user_id = ?")
-    .get(userId);
-  if (!row || row.balance_cents < totalCents) return false;
-
-  // Simulated async step (e.g. a fraud-check call).
-  await new Promise((resolve) => setImmediate(resolve));
-
-  const newBalance = row.balance_cents - totalCents;
-  db.prepare("UPDATE wallets SET balance_cents = ? WHERE user_id = ?").run(
-    newBalance,
-    userId
-  );
-  return true;
+  // One statement checks and charges the balance, so two checkouts cannot both spend it.
+  const charged = db
+    .prepare(
+      "UPDATE wallets SET balance_cents = balance_cents - ? WHERE user_id = ? AND balance_cents >= ?"
+    )
+    .run(totalCents, userId, totalCents);
+  return charged.changes === 1;
 }
 
 module.exports = { computeOrderTotal, applyDiscounts, checkout, DISCOUNT_CODES };
