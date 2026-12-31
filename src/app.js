@@ -1,6 +1,6 @@
 const express = require("express");
 const { initDb } = require("./db");
-const { requestId } = require("./requestId");
+const { requestId } = require("./requestIds");
 
 function createApp() {
   initDb();
@@ -12,7 +12,7 @@ function createApp() {
   // (e.g. the webhook session-restore endpoint).
   app.use(express.text({ type: "text/plain" }));
 
-  app.use(require("./routes/health"));
+  app.use(require("./routes/version"));
   app.use(require("./routes/authRoutes"));
   app.use(require("./routes/notifications"));
   app.use(require("./routes/attachments"));

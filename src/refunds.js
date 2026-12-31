@@ -72,4 +72,14 @@ function findRefundFor(db, refundId, { userId, isAdmin }) {
     .get(refundId, userId, isAdmin ? 1 : 0);
 }
 
-module.exports = { validateRefund, createRefund, findRefundFor, MAX_REFUND_CENTS };
+/** The newest refunds of one user, at most 50. */
+function listRefundsFor(db, userId) {
+  return db
+    .prepare(
+      `SELECT id, amount_cents AS amountCents, reason, created_at AS createdAt
+       FROM refunds WHERE user_id = ? ORDER BY created_at DESC LIMIT 50`
+    )
+    .all(userId);
+}
+
+module.exports = { validateRefund, createRefund, findRefundFor, listRefundsFor, MAX_REFUND_CENTS };
